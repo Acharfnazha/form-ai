@@ -66,7 +66,7 @@ export default function TodayScreen() {
             icon="settings-outline"
             accessibilityLabel="Settings"
             background="transparent"
-            onPress={() => router.push('/settings/index')}
+            onPress={() => router.push('/settings')}
           />
         </Row>
 

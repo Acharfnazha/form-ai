@@ -53,7 +53,7 @@ export default function TrainingScreen() {
         </Row>
 
         {todayWorkout ? (
-          <Card style={{ marginBottom: 16 }} onPress={() => router.push(`/workout/${todayWorkout.id}`)}>
+          <Card style={{ marginBottom: 16 }}>
             <Row gap={8} style={{ marginBottom: 10 }}>
               <View style={{ backgroundColor: `${theme.colors.brand}22`, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 4 }}>
                 <AppText variant="caption" color={theme.colors.brand} style={{ fontWeight: '700' }}>
@@ -134,7 +134,7 @@ export default function TrainingScreen() {
         </Row>
 
         <View style={{ gap: 8, marginBottom: 24 }}>
-          <Card onPress={() => {}}>
+          <Card onPress={() => todayWorkout && router.push(`/workout/${todayWorkout.id}`)}>
             <Row justify="space-between">
               <Row gap={12}>
                 <Ionicons name="list-outline" size={20} color={theme.colors.brand} />

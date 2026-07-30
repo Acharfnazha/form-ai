@@ -25,6 +25,7 @@ export function Card({ children, variant = 'flat', padding = 16, onPress, style,
     return (
       <Pressable
         onPress={onPress}
+        accessibilityRole="button"
         style={({ pressed }) => [base, style, { transform: [{ scale: pressed ? 0.98 : 1 }] }]}
       >
         {variant === 'glass' ? (

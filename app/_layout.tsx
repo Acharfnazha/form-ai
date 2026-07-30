@@ -32,7 +32,7 @@ function RootStack() {
         <Stack.Screen name="workout/active" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
         <Stack.Screen name="workout/summary" options={{ presentation: 'fullScreenModal' }} />
         <Stack.Screen name="workout/[id]" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
-        <Stack.Screen name="settings/index" options={{ presentation: 'card' }} />
+        <Stack.Screen name="settings" options={{ presentation: 'card' }} />
         <Stack.Screen name="settings/subscription" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
         <Stack.Screen name="settings/privacy" options={{ presentation: 'card' }} />
         <Stack.Screen name="settings/ai-memory" options={{ presentation: 'card' }} />

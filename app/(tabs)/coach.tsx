@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Image, KeyboardAvoidingView, Platform, ScrollView, TextInput, View } from 'react-native';
+import { Alert, Image, KeyboardAvoidingView, Platform, ScrollView, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
@@ -159,7 +159,12 @@ export default function CoachScreen() {
           </View>
           <AppText variant="titleMd">{t('common.appName')}</AppText>
         </Row>
-        <IconButton icon="notifications-outline" accessibilityLabel="Notifications" background="transparent" onPress={() => {}} />
+        <IconButton
+          icon="notifications-outline"
+          accessibilityLabel="Notifications"
+          background="transparent"
+          onPress={() => Alert.alert('Notifications', 'No new notifications right now.')}
+        />
       </Row>
 
       <ScrollView ref={scrollRef} style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: theme.spacing.containerPadding, paddingBottom: 20, gap: 16 }}>

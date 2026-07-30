@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Image, Modal, Pressable, TextInput, View } from 'react-native';
+import { Image, Pressable, Share, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
@@ -58,6 +58,7 @@ export default function MealResultScreen() {
   }
 
   function handleAddToLog() {
+    if (!result) return;
     const meal: Meal = {
       id: `meal-${Date.now()}`,
       name: result.name,
@@ -88,6 +89,7 @@ export default function MealResultScreen() {
   }
 
   return (
+    <>
     <ScreenContainer scroll edges={['top', 'bottom']}>
       <View style={{ position: 'relative' }}>
         {imageUris[0] ? (
@@ -212,32 +214,46 @@ export default function MealResultScreen() {
             <Button label={t('meal.askCoach')} variant="secondary" onPress={() => router.push('/(tabs)/coach')} icon="chatbubble-outline" iconPosition="left" />
           </View>
           <View style={{ flex: 1 }}>
-            <Button label={t('meal.share')} variant="ghost" onPress={() => {}} icon="share-outline" iconPosition="left" />
+            <Button
+              label={t('meal.share')}
+              variant="ghost"
+              onPress={() =>
+                Share.share({
+                  message: `${result.name} — ${result.calories} kcal (${result.protein}g protein, ${result.carbs}g carbs, ${result.fat}g fat) via FORM AI`,
+                })
+              }
+              icon="share-outline"
+              iconPosition="left"
+            />
           </View>
         </Row>
       </View>
+    </ScreenContainer>
 
-      <Modal visible={!!editingIngredient} transparent animationType="fade" onRequestClose={() => setEditingIngredient(null)}>
-        <Pressable style={{ flex: 1, backgroundColor: theme.colors.overlayScrim, justifyContent: 'flex-end' }} onPress={() => setEditingIngredient(null)}>
+      {editingIngredient ? (
+        <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 100, elevation: 100 }}>
           <Pressable
-            onPress={(e) => e.stopPropagation()}
-            style={{
-              backgroundColor: theme.colors.surfaceContainerHigh,
-              borderTopLeftRadius: 24,
-              borderTopRightRadius: 24,
-              padding: 24,
-            }}
+            style={{ flex: 1, backgroundColor: theme.colors.overlayScrim, justifyContent: 'flex-end' }}
+            onPress={() => setEditingIngredient(null)}
           >
-            {editingIngredient ? (
+            <Pressable
+              onPress={(e) => e.stopPropagation()}
+              style={{
+                backgroundColor: theme.colors.surfaceContainerHigh,
+                borderTopLeftRadius: 24,
+                borderTopRightRadius: 24,
+                padding: 24,
+              }}
+            >
               <IngredientEditor
                 ingredient={editingIngredient}
                 onCancel={() => setEditingIngredient(null)}
                 onSave={(qty) => saveIngredientEdit(editingIngredient.id, qty)}
               />
-            ) : null}
+            </Pressable>
           </Pressable>
-        </Pressable>
-      </Modal>
+        </View>
+      ) : null}
 
       {savedToast ? (
         <View
@@ -257,7 +273,7 @@ export default function MealResultScreen() {
           </AppText>
         </View>
       ) : null}
-    </ScreenContainer>
+    </>
   );
 }
 
