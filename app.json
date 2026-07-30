@@ -1,0 +1,64 @@
+{
+  "expo": {
+    "name": "FORM AI",
+    "slug": "form-ai-nutrition-coach",
+    "version": "1.0.0",
+    "scheme": "formai",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.formai.nutritioncoach",
+      "infoPlist": {
+        "NSCameraUsageDescription": "FORM AI uses your camera to identify foods and estimate portions when you scan a meal.",
+        "NSPhotoLibraryUsageDescription": "FORM AI needs access to your photo library so you can log meals from existing photos and save progress pictures.",
+        "NSPhotoLibraryAddUsageDescription": "FORM AI saves progress photos you capture to your photo library when you choose to.",
+        "NSMicrophoneUsageDescription": "FORM AI uses your microphone so you can talk to your AI coach with voice messages.",
+        "UIBackgroundModes": []
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#051424",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": ["CAMERA", "READ_MEDIA_IMAGES"]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-localization",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "FORM AI uses your camera to identify foods and estimate portions when you scan a meal."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "FORM AI needs access to your photo library so you can log meals from existing photos and save progress pictures."
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#051424",
+          "image": "./assets/icon.png",
+          "imageWidth": 120
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
